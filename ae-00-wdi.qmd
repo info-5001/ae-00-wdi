@@ -1,0 +1,287 @@
+---
+title: "AE 00: Visualizing world development indicators using the grammar of graphics and {ggplot2}"
+author: Your name
+format: html
+---
+
+::: callout-important
+Go to [`ae-00-wdi`](https://github.com/info-5001/ae-00-wdi) and clone the repo in Positron to get started.
+
+This AE is ungraded.
+:::
+
+::: callout-warning
+`ae-00-viz` is hosted on GitHub.com because we have not configured your authentication method for Cornell's GitHub. **We will do this tomorrow in lab.**
+:::
+
+The [World Bank](https://www.worldbank.org/ext/en/home) maintains an [extensive database of global development data](https://data.worldbank.org/). In this application exercise we will visualize a handful of development indicators.
+
+# Getting started
+
+## Packages
+
+We need to use two packages for these exercises:
+
+- {tidyverse} for the data visualization
+- {scales} for formatting plot labels
+
+```{r}
+#| label: load-packages
+#| warning: true
+
+library(tidyverse)
+library(scales)
+```
+
+## Data
+
+The data are stored as a CSV (comma separated values) file in the `data` folder of your repository.
+Let's read it from there and save it as an object called `wdi`.
+
+The data is stored in a CSV (**C**omma-**S**eparated **V**alues) file in the `data` folder of the repository. We'll import the data and save it as an object called `wdi`.
+
+```{r}
+#| label: read-data
+#| message: false
+
+wdi <- read_csv("data/wdi.csv")
+```
+
+## Get to know the data
+
+We can use the `glimpse()` function to get an overview (or "glimpse") of the data.
+
+```{r}
+#| label: glimpse
+
+# add code here
+```
+
+-   What does each observation (row) in the data set represent?
+
+Each observation represents a **\_\_\_**.
+
+-   How many observations (rows) are in the data set?
+
+There are `{r} nrow(wdi)` observations in the dataset.
+
+-   How many variables (columns) are in the data set?
+
+There are `___` columns in the dataset.
+
+## Variables of interest
+
+The data contains the following variables:
+
+- `country` - name of the country
+- `iso2c` and `iso3c` - standardized two and three-letter designations respectively for each country
+- `region` - the World Bank classifies countries into seven distinct geographic regions
+- `year` - the year for which the measures are reported
+- `life_exp` - life expectancy at birth, measured in total (years)
+- `pop` - total population
+- `gdp` - GDP per capita (inflation-adjusted 2015 U.S. dollars)
+
+# Visualizing data with {ggplot2}
+
+{ggplot2} is the package and `ggplot()` is the core function used to create a plot.
+
+-   `ggplot()` creates the initial base coordinate system, and we will add **layers** to that base. We first specify the data set we will use with `data = wdi`.
+
+```{r}
+#| label: plot-base
+
+ggplot(data = wdi)
+```
+
+- The `mapping` argument defines which variables in the data frame are mapped with specific **aesthetics**, or the visual channels used to communicate information in the graph.
+
+```{r}
+#| label: plot-aesthetic-mapping
+
+ggplot(
+  data = wdi,
+  mapping = aes(x = gdp, y = life_exp)
+)
+```
+
+-   The `geom_*()` function specifies the type of plot we want to use to represent the data. In the code below, we use `geom_point()` which creates a plot where each observation is represented by a point.
+
+```{r}
+#| label: plot-point
+#| warning: true
+
+ggplot(
+  data = wdi,
+  mapping = aes(x = gdp, y = life_exp)
+) +
+  geom_point()
+```
+
+Note that this results in a warning as well. What does the warning mean?
+
+*Add response here.*
+
+# GDP vs. life expectancy
+
+## Step 1 - Your turn
+
+Modify the following plot to change the color of all points to a different color.
+
+::: callout-tip
+
+## Specifying colors in R
+
+See <http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf> for many color options you can use by name in R or use the [hex code](https://en.wikipedia.org/wiki/Web_colors) for a color of your choice.
+:::
+
+```{r}
+#| label: plot-point-color
+
+ggplot(
+  data = wdi,
+  mapping = aes(x = gdp, y = life_exp)
+) +
+  geom_point(color = "orange")
+```
+
+## Step 2 - Your turn
+
+Add labels for the title and $x$ and $y$ axes.
+
+```{r}
+#| label: plot-labels
+
+ggplot(
+  data = wdi,
+  mapping = aes(x = gdp, y = life_exp)
+) +
+  geom_point(color = "orange") +
+  labs(
+    x = "___",
+    y = "___",
+    title = "___"
+  )
+```
+
+## Step 3 - Your turn
+
+An `aes`thetic is a visual property of one of the objects in your plot.
+Commonly used aesthetic options are:
+
+-   color
+-   fill
+-   shape
+-   size
+-   alpha (transparency)
+
+Modify the plot below, so the `color` of the points is based on the variable `region`.
+
+```{r}
+#| label: plot-aes-color
+
+ggplot(
+  data = wdi,
+  mapping = aes(x = gdp, y = life_exp)
+) +
+  geom_point() +
+  labs(
+    x = "GDP (in 2015 dollars)",
+    y = "Life expectancy",
+    title = "GDP vs. life expectancy, by ______"
+  )
+```
+
+## Step 4 - Your turn
+
+Expand on your plot from the previous step to make the size of your points based on `pop`.
+
+```{r}
+#| label: plot-aes-size
+
+# add code here
+```
+
+## Step 5 - Your turn
+
+Expand on your plot from the previous step to make the transparency (`alpha`) of the points 0.5.
+
+```{r}
+#| label: plot-aes-alpha
+
+# add code here
+```
+
+## Step 6 - Your turn
+
+Expand on your plot from the previous step by using `facet_wrap()` to display the association between GDP and life expectancy for each region.
+
+```{r}
+#| label: plot-facet-wrap
+
+# add code here
+```
+
+## Step 7 - Demo
+
+Improve your plot from the previous step by making the $x$ and $size$ guides more legible.
+
+::: callout-tip
+Make use of the [{scales}](https://scales.r-lib.org/) package, specifically the `scale_x_continuous()` and `scale_size_area()` functions.
+:::
+
+```{r}
+#| label: plot-scales
+
+# add code here
+```
+
+## Step 8 - Demo
+
+What other improvements could we make to this plot?
+
+::: callout-tip
+
+## Recommended improvements
+
+- Remove the legend for `region` since it duplicates the facet labels
+- Move the legend to the top of the plot
+- Add a clear title for the legend
+- Transform the $x$ axis to use log-10 scaling (account for skewness in the GDP variable)
+
+:::
+
+```{r}
+#| label: plot-improve
+
+# add code here
+```
+
+# Life expectancy by region
+
+## Step 1 - Your turn
+
+Create side-by-side vertical box plots of `life_exp` by `region`.
+
+```{r}
+#| label: life-exp
+
+# add code here
+```
+
+## Step 2 - Your turn
+
+Many of the region labels on the $x$ axis are overlapping and difficult to read. Recreate the plot orienting the box plots **horizontally**.
+
+```{r}
+#| label: life-exp-horizontal
+
+# add code here
+```
+
+What does this graph tell you about life expectancy?
+
+*Add response here.*
+
+# Acknowledgments
+
+-   This assignment is inspired by [Bechdel + data visualization](https://sta199-f22-1.github.io/ae/ae-01-bechdel-dataviz-A.html)
